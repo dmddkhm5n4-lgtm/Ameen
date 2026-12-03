@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قضاء صلاة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f1e8;--card:#fffdf7;--ink:#1f2a24;--mute:#6b766f;--green:#1f6b4f;--green2:#2f8f6b;--gold:#b8893a;--line:#e3ddc9;--done:#dff0e6;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#eef2ee;--mute:#9aa8a0;--green:#4cb98a;--green2:#2f8f6b;--gold:#d9ad5c;--line:#2c3a32;--done:#1f3a2c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#eef2ee;--mute:#9aa8a0;--green:#4cb98a;--green2:#2f8f6b;--gold:#d9ad5c;--line:#2c3a32;--done:#1f3a2c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header{text-align:center;padding:22px 12px 8px}
+header .bism{color:var(--gold);font-size:15px}
+h1{margin:4px 0;font-size:34px;font-weight:800;color:var(--green)}
+.dead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0 4px;text-align:center}
+.dead b{font-size:20px;color:var(--ink)}
+.dead small{display:block;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+h2{margin:0 0 10px;font-size:18px;color:var(--green)}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:var(--green);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.days{background:var(--gold);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800}
+.link{background:none;color:var(--mute);padding:4px 8px;font-weight:400;text-decoration:underline}
+.prayers{display:grid;gap:10px;margin-top:12px}
+.p{display:flex;align-items:center;justify-content:space-between;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;width:100%;text-align:right}
+.p.sel{border-color:var(--green);background:var(--card)}
+.p.done{background:var(--done);border-color:transparent;color:var(--green);cursor:default}
+.p .t{font-size:18px}.p .s{font-size:13px;color:var(--mute);font-weight:400}
+.confirm{margin-top:12px;padding:14px;border-radius:14px;background:var(--done);text-align:center}
+.confirm p{margin:0 0 10px;font-size:15px}
+.confirm button{width:100%;font-size:17px}
+.progress{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:var(--green2);transition:width .3s}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);counter-increment:n}
+li:last-child{border:0}
+li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--mute);flex:none}
+li:nth-child(1)::before{background:var(--gold);color:#fff}
+li .n{flex:1;font-weight:600}
+li .d{font-weight:800;color:var(--green)}
+li.me .n{color:var(--gold)}
+.total{display:flex;justify-content:space-around;text-align:center}
+.total b{display:block;font-size:26px;color:var(--green)}
+.total span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;max-width:90%;text-align:center;z-index:5}
+.hidden{display:none}
+.dua{text-align:center;color:var(--mute);font-size:14px;margin:18px 0}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.prog .big{display:flex;justify-content:space-around;text-align:center;margin-bottom:12px}
+.prog .big b{display:block;font-size:28px;color:var(--green);line-height:1.2}
+.prog .big span{font-size:13px;color:var(--mute)}
+.bl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:10px}
+.bar2{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .5s}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bism">بسم الله الرحمن الرحيم</div>
+    <h1>قضاء صلاة</h1>
+  </header>
+
+  <section class="prog" id="prog">
+    <div class="big"><div><b id="pY">0</b><span>سنة</span></div><div><b id="pM">0</b><span>شهر</span></div><div><b id="pD">0</b><span>يوم</span></div></div>
+    <div class="bl"><span>الشهر الحالي</span><span id="mTxt">0 / 31 يوم</span></div>
+    <div class="bar2"><i id="mBar"></i></div>
+    <div class="bl"><span>السنة الحالية (365 يوماً)</span><span id="yTxt">0 / 365 يوم</span></div>
+    <div class="bar2"><i id="yBar"></i></div>
+  </section>
+
+  <section class="card" id="nameCard">
+    <h2>اكتب اسمك للمشاركة</h2>
+    <div class="row"><input type="text" id="nameIn" placeholder="الاسم" maxlength="40" autocomplete="name"><button id="go">متابعة</button></div>
+  </section>
+
+  <section class="card hidden" id="prayCard">
+    <div class="hello"><div>أهلاً <b id="who"></b></div><div>أيامك: <span class="days" id="myDays">0</span></div></div>
+    <div class="progress"><i id="bar" style="width:0"></i></div>
+    <div class="note" id="remain"></div>
+    <div class="prayers" id="prayers"></div>
+    <div class="confirm hidden" id="confirm">
+      <p id="niyya"></p>
+      <button id="finish">تم الانتهاء</button>
+    </div>
+    <div style="text-align:center;margin-top:8px"><button class="link" id="change">تغيير الاسم</button></div>
+  </section>
+
+  <section class="card">
+    <h2>المشاركون</h2>
+    <div class="total"><div><b id="tPeople">0</b><span>مشارك</span></div><div><b id="tDays">0</b><span>مجموع الأيام</span></div></div>
+    <ol id="list"></ol>
+    <div class="note hidden" id="empty">لا يوجد مشاركون بعد، كن أول من يبدأ</div>
+    <div class="note hidden" id="localNote">تعذّر الاتصال بقاعدة البيانات، تُحفظ مشاركتك على جهازك فقط.</div>
+  </section>
+
+  <div class="dua">اللهم تقبّل منا صالح الأعمال، واجعل ثواب هذه الصلوات في صحيفة من نُصلّي عنه، وارحمه برحمتك يا أرحم الراحمين</div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+// ====== الإعداد: ضع هنا رابط قاعدة بيانات Firebase (Realtime Database) ======
+const DB_URL = "https://zahra-31c8b-default-rtdb.firebaseio.com"; // مثال: "https://qada-salat-default-rtdb.firebaseio.com"
+// ===========================================================================
+const PRAYERS=[{k:'fajr',n:'الصبح'},{k:'dhuhr',n:'الظهر'},{k:'asr',n:'العصر'},{k:'maghrib',n:'المغرب'},{k:'isha',n:'العشاء'}];
+const $=id=>document.getElementById(id);
+const DB=DB_URL.replace(/\/+$/,'');
+let me=null,selected=null,busy=false,localMode=!DB,rows=[];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function docId(name){const b=new TextEncoder().encode(name.trim().toLowerCase());return 'p'+Array.from(b,x=>x.toString(16).padStart(2,'0')).join('')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),3500)}
+const GROUP='general'; // مجموعة بيانات مستقلة عن الموقع الأول
+const url=p=>DB+'/'+GROUP+(p?'/'+p:'')+'.json';
+
+function render(){
+  if(!me)return;
+  $('who').textContent=me.name;
+  $('myDays').textContent=me.days;
+  const doneN=PRAYERS.filter(p=>me.done[p.k]).length;
+  $('bar').style.width=(doneN*20)+'%';
+  $('remain').textContent=doneN===0?'اختر صلاة وابدأ':'المتبقي لإكمال اليوم: '+(5-doneN)+' صلاة';
+  const box=$('prayers');box.innerHTML='';
+  PRAYERS.forEach(p=>{
+    const b=document.createElement('button');
+    const isDone=!!me.done[p.k];
+    b.className='p'+(isDone?' done':'')+(selected===p.k&&!isDone?' sel':'');
+    b.disabled=isDone;
+    const t=document.createElement('span');t.className='t';t.textContent='صلاة '+p.n;
+    const s=document.createElement('span');s.className='s';s.textContent=isDone?'✓ تمت':'اضغط للاختيار';
+    b.append(t,s);
+    b.onclick=()=>{selected=p.k;render()};
+    box.appendChild(b);
+  });
+  const c=$('confirm');
+  if(selected&&!me.done[selected]){
+    const n=PRAYERS.find(p=>p.k===selected).n;
+    $('niyya').textContent='صلِّ صلاة '+n+' قضاءً، وعند إكمالها اضغط:';
+    c.classList.remove('hidden');
+  }else c.classList.add('hidden');
+}
+const MLEN=[31,30,31,30,31,30,31,31,30,30,30,30]; // مجموعها 365 يوماً
+function updateProg(total){
+  const y=Math.floor(total/365);let r=total%365;const yd=r;
+  let m=0;while(m<12&&r>=MLEN[m]){r-=MLEN[m];m++}
+  const d=r,len=MLEN[Math.min(m,11)];
+  $('pY').textContent=y;$('pM').textContent=m;$('pD').textContent=d;
+  $('mTxt').textContent=d+' / '+len+' يوم';
+  $('mBar').style.width=(d/len*100)+'%';
+  $('yTxt').textContent=yd+' / 365 يوم';
+  $('yBar').style.width=(yd/365*100)+'%';
+}
+function renderList(){
+  const sorted=[...rows].sort((a,b)=>b.days-a.days||String(a.name).localeCompare(String(b.name),'ar'));
+  const ol=$('list');ol.innerHTML='';
+  sorted.forEach(r=>{
+    const li=document.createElement('li');
+    if(me&&r.id===me.id)li.className='me';
+    const n=document.createElement('span');n.className='n';n.textContent=r.name;
+    const d=document.createElement('span');d.className='d';d.textContent=r.days+(r.days===1?' يوم':' أيام');
+    li.append(n,d);ol.appendChild(li);
+  });
+  $('tPeople').textContent=sorted.length;
+  $('tDays').textContent=sorted.reduce((s,r)=>s+r.days,0);
+  updateProg(sorted.reduce((s,r)=>s+r.days,0));
+  $('empty').classList.toggle('hidden',sorted.length>0);
+  $('localNote').classList.toggle('hidden',!localMode);
+}
+function clean(id,x){x=x||{};const d={};if(x.done&&typeof x.done==='object')PRAYERS.forEach(p=>{if(x.done[p.k]===true)d[p.k]=true});
+  return{id,name:String(x.name||'مشارك').slice(0,40),days:Math.max(0,parseInt(x.days)||0),done:d}}
+
+async function fetchAll(){
+  if(!DB)return;
+  try{
+    const r=await fetch(url(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const o=await r.json()||{};
+    rows=Object.keys(o).map(k=>clean(k,o[k]));
+    localMode=false;
+    if(me&&!busy){const m=rows.find(x=>x.id===me.id);if(m){me.days=m.days;me.done=m.done;render()}}
+  }catch(e){localMode=true;if(me&&!rows.length)rows=[me]}
+  renderList();
+}
+async function save(){
+  store.set('qada:'+me.id,JSON.stringify(me));
+  if(!DB){rows=[me];renderList();return}
+  try{
+    const r=await fetch(url(me.id),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:me.name,days:me.days,done:me.done,updatedAt:Date.now()})});
+    if(!r.ok)throw 0;
+    await fetchAll();
+  }catch(e){localMode=true;toast('تعذّر الاتصال، تم الحفظ على جهازك');renderList()}
+}
+async function enter(name){
+  name=name.trim();if(!name)return;
+  store.set('qada:name',name);
+  me={id:docId(name),name:name.slice(0,40),days:0,done:{}};selected=null;
+  try{const l=JSON.parse(store.get('qada:'+me.id)||'null');if(l){me.days=l.days||0;me.done=l.done||{}}}catch(e){}
+  if(DB){
+    try{
+      const r=await fetch(url(me.id),{cache:'no-store'});
+      if(r.ok){const d=await r.json();if(d){const c=clean(me.id,d);me.days=c.days;me.done=c.done}}
+    }catch(e){localMode=true}
+  }
+  $('nameCard').classList.add('hidden');$('prayCard').classList.remove('hidden');
+  if(!rows.length)rows=[me];
+  render();renderList();fetchAll();
+}
+$('go').onclick=()=>enter($('nameIn').value);
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')enter($('nameIn').value)});
+$('change').onclick=()=>{me=null;selected=null;$('prayCard').classList.add('hidden');$('nameCard').classList.remove('hidden');$('nameIn').value='';renderList()};
+$('finish').onclick=async()=>{
+  if(!me||!selected||busy)return;
+  busy=true;
+  try{
+    if(DB&&!localMode){try{const r=await fetch(url(me.id),{cache:'no-store'});if(r.ok){const d=await r.json();if(d){const c=clean(me.id,d);me.days=Math.max(me.days,c.days);me.done=Object.assign({},c.done,me.done)}}}catch(e){}}
+    me.done[selected]=true;
+    const n=PRAYERS.find(p=>p.k===selected).n;
+    selected=null;
+    if(PRAYERS.every(p=>me.done[p.k])){me.days+=1;me.done={};toast('تقبّل الله! أكملت الصلوات الخمس، أصبح عدد أيامك '+me.days)}
+    else toast('تمت صلاة '+n+'، تقبّل الله منك');
+    render();
+    await save();
+  }finally{busy=false}
+};
+(function init(){
+  const saved=store.get('qada:name');if(saved)$('nameIn').value=saved;
+  renderList();fetchAll();
+  setInterval(()=>{if(!document.hidden)fetchAll()},5000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchAll()});
+})();
+</script>
+</body>
+</html>
